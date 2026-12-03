@@ -585,6 +585,13 @@
   .cc-sw.on{border-color:var(--text);box-shadow:0 0 0 2px #fff inset;}
   @media (hover:none){ .cc-tools{display:inline-flex;position:static;box-shadow:none;border:none;background:transparent;} .cc-cbtn{opacity:.7;} }
   @media (max-width:700px){ .cc-col{flex:0 0 86vw;} }
+
+  /* ===== Rolagem dentro das colunas ===== */
+  .q-cards, .eb-cards, .cc-cards { overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; max-height:max(240px, calc((100vh - 450px) / 1.1)); padding-right:4px; margin-right:-4px; scrollbar-width:thin; scrollbar-color:#c3c7d0 transparent; }
+  .q-cards::-webkit-scrollbar, .eb-cards::-webkit-scrollbar, .cc-cards::-webkit-scrollbar { width:8px; }
+  .q-cards::-webkit-scrollbar-thumb, .eb-cards::-webkit-scrollbar-thumb, .cc-cards::-webkit-scrollbar-thumb { background:#c3c7d0; border-radius:8px; }
+  .q-col, .eb-col { min-height:0 !important; }
+  .q-cards > *, .eb-cards > *, .cc-cards > * { flex-shrink:0; }
 </style>
 </head>
 <body>
@@ -3081,6 +3088,7 @@ window.MindMapApp = (function(){
     d.target = null; d.colId = null;
     if(!col) return;
     d.colId = col.dataset.id; col.classList.add('cc-over');
+    { var lst = col.querySelector('.cc-cards'), lr = lst.getBoundingClientRect(); if(e.clientY > lr.bottom-40) lst.scrollTop += 14; else if(e.clientY < lr.top+40) lst.scrollTop -= 14; }
     var cards = [].slice.call(col.querySelectorAll('.cc-card')).filter(function(c){ return c!==d.card; });
     for(var i=0;i<cards.length;i++){
       var rr = cards[i].getBoundingClientRect();
